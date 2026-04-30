@@ -8,7 +8,10 @@
     "weather:build": "pnpm --filter rrweather-mobile run build",
     "weather:test": "pnpm --filter rrweather-mobile test",
     "business:start": "pnpm --filter rootrecord-business-manager-mobile start",
-    "business:build": "pnpm --filter rootrecord-business-manager-mobile run build"
+    "business:build": "pnpm --filter rootrecord-business-manager-mobile run build",
+    "hub:start": "pnpm --filter rootrecord-account-hub-mobile start",
+    "hub:build": "pnpm --filter rootrecord-account-hub-mobile run build",
+    "hub:android:assemble": "pnpm --filter rootrecord-account-hub-mobile run android:assemble:debug"
   },
   "packageManager": "pnpm@10.18.3",
   "engines": {

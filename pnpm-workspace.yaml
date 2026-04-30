@@ -1,4 +1,5 @@
 packages:
   - "rr-weather-manager-mobile/frontend"
   - "rootrecord-business-manager-app/frontend"
+  - "rootrecord-account-hub-app/frontend"
   - "apps/*"
