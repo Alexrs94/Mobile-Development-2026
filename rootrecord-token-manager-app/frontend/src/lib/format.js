@@ -1,3 +1,4 @@
+/* eslint-env es2020 */
 /** Utility formatters for SOL / SPL amounts and addresses. */
 
 export function shortAddr(addr, head = 4, tail = 4) {
@@ -67,4 +68,35 @@ export function timeAgo(iso) {
   if (hrs < 24) return `${hrs}h ago`;
   const days = Math.round(hrs / 24);
   return `${days}d ago`;
+}
+
+/**
+ * Parse a decimal string like "1.234" with N decimals into a BigInt of base units.
+ * Returns null if the string is malformed or has more fractional digits than `decimals`.
+ * Avoids floating-point precision loss for high-decimal tokens.
+ */
+export function parseDecimalToBaseUnits(decimalStr, decimals) {
+  if (decimalStr == null) return null;
+  const s = String(decimalStr).trim();
+  if (!s || !/^\d*(\.\d*)?$/.test(s)) return null;
+  const [intPartRaw, fracPartRaw = ""] = s.split(".");
+  const intPart = intPartRaw || "0";
+  const d = Math.max(0, Number(decimals) | 0);
+  if (fracPartRaw.length > d) return null; // too many fractional digits for this token
+  const frac = fracPartRaw.padEnd(d, "0");
+  const combined = `${intPart}${frac}`.replace(/^0+(?=\d)/, "");
+  if (combined === "") return 0n;
+  try { return BigInt(combined); } catch { return null; }
+}
+
+/** Format a BigInt of base units back to a human string with up to `decimals` digits. */
+export function formatBaseUnits(amountBigInt, decimals) {
+  if (amountBigInt == null) return "0";
+  const d = Math.max(0, Number(decimals) | 0);
+  const neg = amountBigInt < 0n;
+  const abs = neg ? -amountBigInt : amountBigInt;
+  const s = abs.toString().padStart(d + 1, "0");
+  const intPart = s.slice(0, s.length - d) || "0";
+  let fracPart = s.slice(s.length - d).replace(/0+$/, "");
+  return `${neg ? "-" : ""}${intPart}${fracPart ? "." + fracPart : ""}`;
 }

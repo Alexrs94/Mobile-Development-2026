@@ -33,7 +33,7 @@ Build a fully mobile version (Android-first) of the existing Solana site (`Web-D
 - ✅ Wallet context: Phantom + Watch mode, persisted in `localStorage`, network synced with backend.
 - ✅ Connect screen with security copy, Phantom + Watch flows, deep-link install fallback.
 - ✅ Dashboard: SOL balance + USD + 24h change, SPL token list, NFT grid (heuristic), copy-address.
-- ✅ Send SOL: 3-step (amount → review → sent) with explorer link, fee reserve, max button, contacts picker.
+- ✅ Send (SOL **and SPL tokens**): asset picker with live balances; 3-step flow (amount → review → sent); decimal-safe BigInt parsing per token's decimals; auto-creates the recipient ATA when missing (via `buildSplTransferTx`); fee-reserve checks both the asset balance and the SOL needed for network fees; explorer link.
 - ✅ Receive: QR + full address + copy + cluster warning.
 - ✅ History: recent signatures from RPC with Explorer links.
 - ✅ Settings: network selector, address-book entry, security note, disconnect.
@@ -43,10 +43,9 @@ Build a fully mobile version (Android-first) of the existing Solana site (`Web-D
 ## Backlog (prioritized)
 
 ### P0 (next)
-- 🔲 Wire E2E tests: backend `pytest` + Playwright watch-mode flow.
+- 🔲 Wire E2E tests for the SPL send path (mock-signed tx via Phantom not feasible in CI; recommend fixture-based unit tests on `parseDecimalToBaseUnits` and `buildSplTransferTx`).
 
 ### P1
-- 🔲 Send SPL token UI (helper exists: `buildSplTransferTx`).
 - 🔲 NFT metadata via Metaplex DAS (image + name on the NFT grid).
 - 🔲 Mobile Wallet Adapter integration for native Android signing.
 
